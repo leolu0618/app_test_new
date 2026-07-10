@@ -1,0 +1,22 @@
+{
+  "name": "app-ui",
+  "version": "1.0.0",
+  "description": "AI驱动的UI自动化测试工具 - 普惠金融普惠信贷",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "automation",
+    "testing",
+    "AI",
+    "playwright",
+    "ui-testing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vercel": "^32.0.0"
+  }
+}

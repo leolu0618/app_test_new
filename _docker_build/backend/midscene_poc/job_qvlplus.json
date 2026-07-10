@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:5001/demo/loan-h5/index.html",
+  "model": "qwen-vl-plus",
+  "modelFamily": "qwen2.5-vl",
+  "flow": [
+    { "ai": "在手机号输入框输入 13800001111" },
+    { "ai": "在登录密码输入框输入 Test@2026" },
+    { "ai": "点击登录按钮" },
+    { "assert": "登录成功，进入首页显示我的可借额度" }
+  ]
+}

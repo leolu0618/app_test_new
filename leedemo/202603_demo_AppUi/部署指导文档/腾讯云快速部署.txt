@@ -1,0 +1,239 @@
+═══════════════════════════════════════════════════════════════════
+🚀 腾讯云服务器快速部署 - 10分钟完成
+═══════════════════════════════════════════════════════════════════
+
+【准备阶段】5分钟
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣ 准备信息
+   • 服务器公网IP地址: ________________
+   • SSH用户名: root 或 ubuntu
+   • SSH密码或密钥
+
+2️⃣ 配置腾讯云安全组
+   访问: https://console.cloud.tencent.com/cvm/securitygroup
+
+   添加入站规则:
+   • TCP 22    → 0.0.0.0/0  (SSH)
+   • TCP 80    → 0.0.0.0/0  (HTTP)
+   • TCP 443   → 0.0.0.0/0  (HTTPS)
+
+
+【部署阶段】5分钟
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 第一步: 上传文件到服务器 (本地执行)
+
+在本地终端执行以下命令:
+
+# 方法1: 使用rsync上传 (推荐,更快)
+rsync -avz --progress \
+  --exclude='.git' --exclude='node_modules' --exclude='*.log' \
+  /Users/Zhuanz/2026_project/202603_demo_AppUi/ \
+  root@你的服务器IP:/var/www/app-ui/
+
+# 方法2: 使用scp上传
+scp -r /Users/Zhuanz/2026_project/202603_demo_AppUi/* \
+  root@你的服务器IP:/var/www/app-ui/
+
+# 例如:
+# rsync -avz /Users/Zhuanz/2026_project/202603_demo_AppUi/ root@123.45.67.89:/var/www/app-ui/
+
+💡 如果提示权限问题,加上 sudo
+
+
+📌 第二步: SSH连接服务器
+
+ssh root@你的服务器IP
+
+# 例如:
+# ssh root@123.45.67.89
+
+# 输入密码后登录
+
+
+📌 第三步: 安装Node.js (服务器上执行)
+
+# 检查Node.js是否已安装
+node -v
+
+# 如果未安装,执行以下命令:
+
+# 安装Node.js 18.x
+curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
+apt-get install -y nodejs
+
+# 验证安装
+node -v
+npm -v
+
+
+📌 第四步: 安装PM2进程管理器
+
+npm install -g pm2
+
+# 验证安装
+pm2 -v
+
+
+📌 第五步: 启动应用
+
+cd /var/www/app-ui
+
+# 启动应用
+pm2 start server.js --name app-ui
+
+# 查看状态
+pm2 status
+
+# 查看日志
+pm2 logs app-ui
+
+# 设置开机自启
+pm2 startup
+pm2 save
+
+
+📌 第六步: 安装和配置Nginx
+
+# 安装Nginx
+apt update
+apt install -y nginx
+
+# 创建配置文件
+cat > /etc/nginx/sites-available/app-ui << 'EOF'
+server {
+    listen 80;
+    server_name _;
+
+    location / {
+        proxy_pass http://127.0.0.1:1000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+EOF
+
+# 启用配置
+ln -sf /etc/nginx/sites-available/app-ui /etc/nginx/sites-enabled/
+rm -f /etc/nginx/sites-enabled/default
+
+# 测试配置
+nginx -t
+
+# 重启Nginx
+systemctl restart nginx
+
+# 检查状态
+systemctl status nginx
+
+
+📌 第七步: 配置防火墙
+
+# 启用防火墙
+ufw enable
+
+# 允许必要端口
+ufw allow 22/tcp    # SSH
+ufw allow 80/tcp    # HTTP
+ufw allow 443/tcp   # HTTPS
+
+# 查看状态
+ufw status
+
+
+📌 第八步: 验证部署
+
+# 检查服务状态
+pm2 status
+systemctl status nginx
+
+# 查看端口监听
+netstat -tlnp | grep -E ':80|:1000'
+
+# 在浏览器访问
+http://你的服务器IP
+
+
+═══════════════════════════════════════════════════════════════════
+✅ 部署完成!
+═══════════════════════════════════════════════════════════════════
+
+🌐 访问地址:
+   http://你的服务器IP
+
+📝 常用命令:
+
+PM2管理:
+   pm2 status              # 查看状态
+   pm2 logs app-ui         # 查看日志
+   pm2 restart app-ui      # 重启应用
+   pm2 stop app-ui         # 停止应用
+   pm2 monit               # 监控
+
+Nginx管理:
+   systemctl status nginx  # 查看状态
+   systemctl restart nginx # 重启Nginx
+   tail -f /var/log/nginx/error.log  # 查看日志
+
+系统监控:
+   htop                    # 系统资源
+   df -h                   # 磁盘使用
+   free -h                 # 内存使用
+
+
+═══════════════════════════════════════════════════════════════════
+🎯 可选: 配置HTTPS (SSL证书)
+═══════════════════════════════════════════════════════════════════
+
+如果有域名:
+
+# 1. 配置DNS解析
+# 在域名DNS管理添加A记录:
+#   @  → 你的服务器IP
+#   www → 你的服务器IP
+
+# 2. 更新Nginx配置
+nano /etc/nginx/sites-available/app-ui
+# 修改: server_name your-domain.com www.your-domain.com;
+
+# 3. 安装Certbot
+apt install -y certbot python3-certbot-nginx
+
+# 4. 获取SSL证书
+certbot --nginx -d your-domain.com -d www.your-domain.com
+
+# 5. 访问 https://your-domain.com
+
+
+═══════════════════════════════════════════════════════════════════
+🔧 故障排查
+═══════════════════════════════════════════════════════════════════
+
+无法访问网站?
+→ 检查Nginx状态: systemctl status nginx
+→ 检查PM2状态: pm2 status
+→ 检查安全组: 确保开放80端口
+→ 查看日志: tail -f /var/log/nginx/error.log
+
+502 Bad Gateway?
+→ 检查应用: pm2 status
+→ 重启应用: pm2 restart app-ui
+→ 查看端口: netstat -tlnp | grep :1000
+
+权限问题?
+→ 使用sudo执行命令
+→ 检查文件权限: ls -la /var/www/app-ui
+
+
+═══════════════════════════════════════════════════════════════════
+🎉 完成!
+═══════════════════════════════════════════════════════════════════
+
+你的应用现在已经部署到腾讯云服务器上!
+可以通过 http://你的服务器IP 访问!
+
+分享这个URL给你的朋友,他们就可以在任何地方访问了! 🚀

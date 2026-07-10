@@ -1,0 +1,31 @@
+{
+  "apps": [
+    {
+      "name": "app-ui",
+      "script": "server.js",
+      "cwd": "/var/www/app-ui",
+      "instances": 1,
+      "exec_mode": "cluster",
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 1000
+      },
+      "env_development": {
+        "NODE_ENV": "development"
+      },
+      "watch": false,
+      "max_memory_restart": "1G",
+      "min_uptime": "10s",
+      "max_restarts": 10,
+      "error_file": "/var/log/app-ui/error.log",
+      "out_file": "/var/log/app-ui/out.log",
+      "log_date_format": "YYYY-MM-DD HH:mm:ss Z",
+      "merge_logs": true,
+      "autorestart": true,
+      "listen_timeout": 3000,
+      "kill_timeout": 5000,
+      "wait_ready": true,
+      "shutdown_with_message": true
+    }
+  ]
+}

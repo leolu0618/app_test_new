@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏦 普惠金融"普惠信贷" - UI自动化测试工具 - 首页</title>
+    <link rel="stylesheet" href="home-styles.css">
+</head>
+<body>
+    <div class="home-container">
+        <header class="home-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">🏦</div>
+                    <div class="logo-text">
+                        <h1>普惠金融"普惠信贷"</h1>
+                        <p class="subtitle">AI驱动的UI自动化测试平台</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="app.html" class="btn-primary">进入工具 →</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="home-main">
+            <section class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h2>智能测试，高效交付</h2>
+                        <p class="hero-description">
+                            基于AI大模型的自动化测试解决方案，<br>
+                            让自然语言直接转化为可执行的Playwright测试脚本
+                        </p>
+                        <div class="hero-features">
+                            <div class="hero-feature">
+                                <span class="feature-icon">🤖</span>
+                                <span>AI智能生成</span>
+                            </div>
+                            <div class="hero-feature">
+                                <span class="feature-icon">🔧</span>
+                                <span>失败自愈</span>
+                            </div>
+                            <div class="hero-feature">
+                                <span class="feature-icon">📊</span>
+                                <span>智能报告</span>
+                            </div>
+                            <div class="hero-feature">
+                                <span class="feature-icon">🧾</span>
+                                <span>关键字驱动</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tabs-section">
+                <div class="tabs-container">
+                    <div class="tabs-nav">
+                        <button class="tab-nav-btn active" data-tab="flow">
+                            <span class="tab-icon">🔄</span>
+                            <span>核心流程图</span>
+                        </button>
+                        <button class="tab-nav-btn" data-tab="architecture">
+                            <span class="tab-icon">🏗️</span>
+                            <span>业务架构图</span>
+                        </button>
+                        <button class="tab-nav-btn" data-tab="scenarios">
+                            <span class="tab-icon">🎯</span>
+                            <span>应用场景</span>
+                        </button>
+                        <button class="tab-nav-btn" data-tab="quick-demo">
+                            <span class="tab-icon">⚡</span>
+                            <span>快速展示逻辑</span>
+                        </button>
+                    </div>
+
+                    <div class="tabs-content">
+                        <div id="flow" class="tab-panel active">
+                            <div class="panel-header">
+                                <h3>🔄 核心工作流程图</h3>
+                                <p class="panel-desc">展示工具从自然语言到测试报告的完整工作流程</p>
+                            </div>
+                            <div class="flow-diagram">
+                                <div class="flow-container">
+                                    <div class="flow-node start">
+                                        <div class="node-icon">📝</div>
+                                        <div class="node-title">自然语言输入</div>
+                                        <div class="node-desc">用户输入测试指令</div>
+                                    </div>
+                                    <div class="flow-arrow">↓</div>
+                                    <div class="flow-node ai-node">
+                                        <div class="node-badge">🤖 AI调用</div>
+                                        <div class="node-icon">🧠</div>
+                                        <div class="node-title">AI智能解析</div>
+                                        <div class="node-desc">大模型分析测试场景</div>
+                                        <div class="node-tech">
+                                            <span class="tech-tag">GPT-4</span>
+                                            <span class="tech-tag">Prompt Engineering</span>
+                                        </div>
+                                    </div>
+                                    <div class="flow-arrow">↓</div>
+                                    <div class="flow-node exploration-node">
+                                        <div class="node-icon">🔍</div>
+                                        <div class="node-title">元素定位探索</div>
+                                        <div class="node-desc">ID → CSS → XPath多策略尝试</div>
+                                        <div class="node-tech">
+                                            <span class="tech-tag">Playwright</span>
+                                            <span class="tech-tag">Locator Strategy</span>
+                                        </div>
+                                    </div>
+                                    <div class="flow-arrow">↓</div>
+                                    <div class="flow-node script-node">
+                                        <div class="node-badge">📜 脚本生成</div>
+                                        <div class="node-icon">⚡</div>
+                                        <div class="node-title">测试脚本生成</div>
+                                        <div class="node-desc">Playwright + 关键字驱动双输出</div>
+                                        <div class="node-tech">
+                                            <span class="tech-tag">Playwright</span>
+                                            <span class="tech-tag">Keyword-Driven</span>
+                                            <span class="tech-tag">ES6+</span>
+                                        </div>
+                                    </div>
+                                    <div class="flow-arrow">↓</div>
+                                    <div class="flow-node app-node">
+                                        <div class="node-badge">📱 APP交互</div>
+                                        <div class="node-icon">▶️</div>
+                                        <div class="node-title">首次脚本执行</div>
+                                        <div class="node-desc">与APP交互验证脚本</div>
+                                        <div class="node-tech">
+                                            <span class="tech-tag">Chromium</span>
+                                            <span class="tech-tag">WebKit</span>
+                                            <span class="tech-tag">Firefox</span>
+                                        </div>
+                                    </div>
+                                    <div class="flow-split">
+                                        <div class="split-left">
+                                            <div class="flow-arrow">↓ 成功</div>
+                                            <div class="flow-node success-node">
+                                                <div class="node-icon">✅</div>
+                                                <div class="node-title">脚本执行</div>
+                                                <div class="node-desc">后续直接运行，无需AI</div>
+                                            </div>
+                                            <div class="flow-arrow">↓</div>
+                                            <div class="flow-node report-node">
+                                                <div class="node-badge">📊 报告生成</div>
+                                                <div class="node-icon">📈</div>
+                                                <div class="node-title">Allure测试报告</div>
+                                                <div class="node-desc">详细结果 + AI质量评估</div>
+                                                <div class="node-tech">
+                                                    <span class="tech-tag">Allure</span>
+                                                    <span class="tech-tag">Screenshots</span>
+                                                    <span class="tech-tag">AI Analysis</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="split-right">
+                                            <div class="flow-arrow">↓ 失败</div>
+                                            <div class="flow-node fail-node">
+                                                <div class="node-badge">🔧 失败处理</div>
+                                                <div class="node-icon">❌</div>
+                                                <div class="node-title">执行失败</div>
+                                                <div class="node-desc">触发自愈机制</div>
+                                            </div>
+                                            <div class="flow-arrow">↓</div>
+                                            <div class="flow-node heal-node">
+                                                <div class="node-icon">🔄</div>
+                                                <div class="node-title">AI重新生成</div>
+                                                <div class="node-desc">智能诊断并修复</div>
+                                                <div class="node-tech">
+                                                    <span class="tech-tag">AI Diagnosis</span>
+                                                    <span class="tech-tag">Self-Healing</span>
+                                                </div>
+                                            </div>
+                                            <div class="flow-arrow back-arrow">↩️ 重试</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="architecture" class="tab-panel">
+                            <div class="panel-header">
+                                <h3>🏗️ 业务架构图</h3>
+                                <p class="panel-desc">展示工具的整体技术架构和模块间交互关系</p>
+                            </div>
+                            <div class="architecture-diagram">
+                                <div class="arch-layers">
+                                    <div class="arch-layer presentation-layer">
+                                        <div class="layer-title">表现层</div>
+                                        <div class="layer-modules">
+                                            <div class="arch-module">
+                                                <div class="module-icon">🌐</div>
+                                                <div class="module-name">Web界面</div>
+                                                <div class="module-desc">HTML5 + CSS3</div>
+                                            </div>
+                                            <div class="arch-module">
+                                                <div class="module-icon">📱</div>
+                                                <div class="module-name">响应式设计</div>
+                                                <div class="module-desc">移动端适配</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="layer-connector">
+                                        <span class="connector-text">REST API / Event Bus</span>
+                                    </div>
+
+                                    <div class="arch-layer service-layer">
+                                        <div class="layer-title">服务层</div>
+                                        <div class="layer-modules">
+                                            <div class="arch-module ai-module">
+                                                <div class="module-badge">🤖 核心</div>
+                                                <div class="module-icon">🧠</div>
+                                                <div class="module-name">AI服务</div>
+                                                <div class="module-desc">
+                                                    <span class="tech-tag">GPT-4</span>
+                                                    <span class="tech-tag">Prompt Chain</span>
+                                                </div>
+                                            </div>
+                                            <div class="arch-module">
+                                                <div class="module-icon">🔍</div>
+                                                <div class="module-name">元素定位服务</div>
+                                                <div class="module-desc">
+                                                    <span class="tech-tag">Multi-Strategy</span>
+                                                    <span class="tech-tag">Fallback</span>
+                                                </div>
+                                            </div>
+                                            <div class="arch-module">
+                                                <div class="module-icon">⚡</div>
+                                                <div class="module-name">脚本生成服务</div>
+                                                <div class="module-desc">
+                                                    <span class="tech-tag">Template</span>
+                                                    <span class="tech-tag">AST</span>
+                                                </div>
+                                            </div>
+                                            <div class="arch-module">
+                                                <div class="module-icon">🔧</div>
+                                                <div class="module-name">自愈服务</div>
+                                                <div class="module-desc">
+                                                    <span class="tech-tag">Diagnosis</span>
+                                                    <span class="tech-tag">Repair</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="layer-connector">
+                                        <span class="connector-text">Driver / SDK</span>
+                                    </div>
+
+                                    <div class="arch-layer engine-layer">
+                                        <div class="layer-title">执行引擎层</div>
+                                        <div class="layer-modules">
+                                            <div class="arch-module">
+                                                <div class="module-icon">🎭</div>
+                                                <div class="module-name">Playwright</div>
+                                                <div class="module-desc">跨浏览器自动化</div>
+                                            </div>
+                                            <div class="arch-module">
+                                                <div class="module-icon">🧪</div>
+                                                <div class="module-name">测试运行器</div>
+                                                <div class="module-desc">并行/串行执行</div>
+                                            </div>
+                                            <div class="arch-module">
+                                                <div class="module-icon">📸</div>
+                                                <div class="module-name">截图服务</div>
+                                                <div class="module-desc">全页/元素截图</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="layer-connector">
+                                        <span class="connector-text">File System / IndexedDB</span>
+                                    </div>
+
+                                    <div class="arch-layer data-layer">
+                                        <div class="layer-title">数据层</div>
+                                        <div class="layer-modules">
+                                            <div class="arch-module">
+                                                <div class="module-icon">💾</div>
+                                                <div class="module-name">LocalStorage</div>
+                                                <div class="module-desc">配置持久化</div>
+                                            </div>
+                                            <div class="arch-module">
+                                                <div class="module-icon">📋</div>
+                                                <div class="module-name">用例仓库</div>
+                                                <div class="module-desc">测试用例管理</div>
+                                            </div>
+                                            <div class="arch-module">
+                                                <div class="module-icon">📊</div>
+                                                <div class="module-name">报告存储</div>
+                                                <div class="module-desc">Allure报告</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tech-stack-section">
+                                    <h4>🛠️ 技术栈</h4>
+                                    <div class="tech-grid">
+                                        <div class="tech-item">
+                                            <span class="tech-name">前端框架</span>
+                                            <span class="tech-value">纯原生 JavaScript (ES6+)</span>
+                                        </div>
+                                        <div class="tech-item">
+                                            <span class="tech-name">UI框架</span>
+                                            <span class="tech-value">CSS3 + Flexbox + Grid</span>
+                                        </div>
+                                        <div class="tech-item">
+                                            <span class="tech-name">自动化测试</span>
+                                            <span class="tech-value">Playwright</span>
+                                        </div>
+                                        <div class="tech-item">
+                                            <span class="tech-name">测试报告</span>
+                                            <span class="tech-value">Allure Framework</span>
+                                        </div>
+                                        <div class="tech-item">
+                                            <span class="tech-name">AI集成</span>
+                                            <span class="tech-value">OpenAI GPT-4 / Claude 3</span>
+                                        </div>
+                                        <div class="tech-item">
+                                            <span class="tech-name">数据存储</span>
+                                            <span class="tech-value">LocalStorage / IndexedDB</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="scenarios" class="tab-panel">
+                            <div class="panel-header">
+                                <h3>🎯 应用场景</h3>
+                                <p class="panel-desc">展示工具在不同测试场景下的应用方式</p>
+                            </div>
+                            <div class="scenarios-container">
+                                <div class="scenario-card">
+                                    <div class="scenario-header">
+                                        <div class="scenario-icon">🤖</div>
+                                        <div class="scenario-title">场景1：自动化测试脚本生成</div>
+                                    </div>
+                                    <div class="scenario-content">
+                                        <div class="scenario-flow">
+                                            <div class="scenario-step">
+                                                <div class="step-num">1</div>
+                                                <div class="step-content">
+                                                    <div class="step-title">测试人员输入自然语言</div>
+                                                    <div class="step-desc">"登录APP，输入用户名test001，点击登录，验证跳转成功"</div>
+                                                </div>
+                                            </div>
+                                            <div class="scenario-arrow">→</div>
+                                            <div class="scenario-step">
+                                                <div class="step-num">2</div>
+                                                <div class="step-content">
+                                                    <div class="step-title">AI智能解析</div>
+                                                    <div class="step-desc">识别操作步骤、元素、验证点</div>
+                                                </div>
+                                            </div>
+                                            <div class="scenario-arrow">→</div>
+                                            <div class="scenario-step">
+                                                <div class="step-num">3</div>
+                                                <div class="step-content">
+                                                    <div class="step-title">生成双格式脚本</div>
+                                                    <div class="step-desc">Playwright脚本 + 关键字驱动框架</div>
+                                                </div>
+                                            </div>
+                                            <div class="scenario-arrow">→</div>
+                                            <div class="scenario-step">
+                                                <div class="step-num">4</div>
+                                                <div class="step-content">
+                                                    <div class="step-title">保存并执行</div>
+                                                    <div class="step-desc">加入测试套件，一键运行</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="scenario-benefits">
+                                            <span class="benefit-tag">效率提升 80%</span>
+                                            <span class="benefit-tag">零代码门槛</span>
+                                            <span class="benefit-tag">10分钟上手</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="scenario-card">
+                                    <div class="scenario-header">
+                                        <div class="scenario-icon">📱</div>
+                                        <div class="scenario-title">场景2：多类型APP测试适配</div>
+                                    </div>
+                                    <div class="scenario-content">
+                                        <div class="app-types-grid">
+                                            <div class="app-type-card">
+                                                <div class="app-icon">🌐</div>
+                                                <div class="app-name">H5/Web APP</div>
+                                                <div class="app-features">
+                                                    <span>✓ 纯H5页面</span>
+                                                    <span>✓ 响应式布局</span>
+                                                    <span>✓ 多浏览器兼容</span>
+                                                </div>
+                                            </div>
+                                            <div class="app-type-card">
+                                                <div class="app-icon">📲</div>
+                                                <div class="app-name">混合APP</div>
+                                                <div class="app-features">
+                                                    <span>✓ H5 + Native</span>
+                                                    <span>✓ WebView支持</span>
+                                                    <span>✓ 混合定位策略</span>
+                                                </div>
+                                            </div>
+                                            <div class="app-type-card">
+                                                <div class="app-icon">💳</div>
+                                                <div class="app-name">金融APP</div>
+                                                <div class="app-features">
+                                                    <span>✓ 安全键盘处理</span>
+                                                    <span>✓ 验证码识别</span>
+                                                    <span>✓ 敏感数据脱敏</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="scenario-tech">
+                                            <div class="tech-stack-info">
+                                                <strong>支持技术：</strong>
+                                                <span class="tech-tag">Playwright</span>
+                                                <span class="tech-tag">Chrome DevTools</span>
+                                                <span class="tech-tag">WebDriver Protocol</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="scenario-card">
+                                    <div class="scenario-header">
+                                        <div class="scenario-icon">🔄</div>
+                                        <div class="scenario-title">场景3：失败重试与自愈机制</div>
+                                    </div>
+                                    <div class="scenario-content">
+                                        <div class="healing-flow">
+                                            <div class="healing-stage">
+                                                <div class="stage-icon">❌</div>
+                                                <div class="stage-title">步骤执行失败</div>
+                                                <div class="stage-desc">元素定位失败 / 超时 / 断言失败</div>
+                                            </div>
+                                            <div class="flow-arrow-large">↓</div>
+                                            <div class="healing-stage ai-stage">
+                                                <div class="stage-icon">🤖</div>
+                                                <div class="stage-title">AI自动诊断</div>
+                                                <div class="stage-desc">
+                                                    <div class="diagnosis-list">
+                                                        <span>• 分析失败日志</span>
+                                                        <span>• 检查页面结构</span>
+                                                        <span>• 识别变更原因</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flow-arrow-large">↓</div>
+                                            <div class="healing-decision">
+                                                <div class="decision-path success-path">
+                                                    <div class="decision-icon">✅</div>
+                                                    <div class="decision-title">元素定位变化</div>
+                                                    <div class="decision-action">→ AI重新生成定位策略</div>
+                                                    <div class="decision-result">→ 更新关键字驱动框架 → 重试成功 ✨</div>
+                                                </div>
+                                                <div class="decision-path fail-path">
+                                                    <div class="decision-icon">⚠️</div>
+                                                    <div class="decision-title">功能Bug/数据问题</div>
+                                                    <div class="decision-action">→ 多次重试仍失败</div>
+                                                    <div class="decision-result">→ 提示人工介入评估 👨‍💻</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="healing-stats">
+                                            <div class="stat-item">
+                                                <div class="stat-value">80%</div>
+                                                <div class="stat-label">自愈成功率</div>
+                                            </div>
+                                            <div class="stat-item">
+                                                <div class="stat-value">60%</div>
+                                                <div class="stat-label">维护成本降低</div>
+                                            </div>
+                                            <div class="stat-item">
+                                                <div class="stat-value">24/7</div>
+                                                <div class="stat-label">不间断运行</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="scenario-card">
+                                    <div class="scenario-header">
+                                        <div class="scenario-icon">📊</div>
+                                        <div class="scenario-title">场景4：测试报告分析与应用</div>
+                                    </div>
+                                    <div class="scenario-content">
+                                        <div class="report-structure">
+                                            <div class="report-section">
+                                                <div class="section-icon">📈</div>
+                                                <div class="section-title">执行概览</div>
+                                                <div class="section-content">
+                                                    <span>• 通过率统计</span>
+                                                    <span>• 执行时长</span>
+                                                    <span>• 用例分布</span>
+                                                </div>
+                                            </div>
+                                            <div class="report-section">
+                                                <div class="section-icon">🎯</div>
+                                                <div class="section-title">详细结果</div>
+                                                <div class="section-content">
+                                                    <span>• 步骤级日志</span>
+                                                    <span>• 执行截图</span>
+                                                    <span>• 失败堆栈</span>
+                                                </div>
+                                            </div>
+                                            <div class="report-section ai-section">
+                                                <div class="section-icon">🤖</div>
+                                                <div class="section-title">AI质量评估</div>
+                                                <div class="section-content">
+                                                    <span>• 质量评分 (0-100)</span>
+                                                    <span>• 效率提升分析</span>
+                                                    <span>• 优化建议</span>
+                                                </div>
+                                            </div>
+                                            <div class="report-section">
+                                                <div class="section-icon">💡</div>
+                                                <div class="section-title">智能洞察</div>
+                                                <div class="section-content">
+                                                    <span>• 高频失败点</span>
+                                                    <span>• 性能瓶颈</span>
+                                                    <span>• 风险提示</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="report-applications">
+                                            <div class="application-item">
+                                                <span class="app-icon">📋</span>
+                                                <span>用例优化：基于AI建议完善测试覆盖</span>
+                                            </div>
+                                            <div class="application-item">
+                                                <span class="app-icon">🐛</span>
+                                                <span>缺陷定位：快速定位功能问题根因</span>
+                                            </div>
+                                            <div class="application-item">
+                                                <span class="app-icon">⚡</span>
+                                                <span>性能调优：识别并优化慢执行步骤</span>
+                                            </div>
+                                            <div class="application-item">
+                                                <span class="app-icon">📈</span>
+                                                <span>趋势分析：追踪版本质量变化趋势</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="quick-demo" class="tab-panel">
+                            <div class="panel-header">
+                                <h3>⚡ 快速展示逻辑</h3>
+                                <p class="panel-desc">完整展示AI驱动的UI自动化测试平台的核心功能模块</p>
+                            </div>
+
+                            <div class="quick-demo-container">
+                                <div class="demo-section">
+                                    <div class="demo-section-header">
+                                        <h4>🔄 工作流程</h4>
+                                    </div>
+                                    <div class="workflow-display">
+                                        <div class="workflow-step">
+                                            <div class="workflow-icon">📝</div>
+                                            <div class="workflow-title">测试案例</div>
+                                        </div>
+                                        <div class="workflow-arrow">→</div>
+                                        <div class="workflow-step">
+                                            <div class="workflow-icon">🤖</div>
+                                            <div class="workflow-title">AI生成脚本</div>
+                                        </div>
+                                        <div class="workflow-arrow">→</div>
+                                        <div class="workflow-step">
+                                            <div class="workflow-icon">▶️</div>
+                                            <div class="workflow-title">脚本执行</div>
+                                        </div>
+                                        <div class="workflow-arrow">→</div>
+                                        <div class="workflow-step">
+                                            <div class="workflow-icon">📊</div>
+                                            <div class="workflow-title">结果反馈</div>
+                                        </div>
+                                        <div class="workflow-arrow">→</div>
+                                        <div class="workflow-step">
+                                            <div class="workflow-icon">✅</div>
+                                            <div class="workflow-title">脚本更新</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="demo-grid">
+                                    <div class="demo-card">
+                                        <div class="demo-card-header">
+                                            <span class="demo-card-icon">📝</span>
+                                            <h5>测试案例管理</h5>
+                                        </div>
+                                        <div class="demo-card-content">
+                                            <div class="demo-form">
+                                                <div class="demo-form-group">
+                                                    <label>案例标题</label>
+                                                    <input type="text" class="demo-input" value="用户登录验证" readonly>
+                                                </div>
+                                                <div class="demo-form-group">
+                                                    <label>所属模块</label>
+                                                    <select class="demo-select" disabled>
+                                                        <option>选择模块</option>
+                                                        <option selected>登录模块</option>
+                                                        <option>用户管理</option>
+                                                        <option>订单模块</option>
+                                                        <option>支付模块</option>
+                                                    </select>
+                                                </div>
+                                                <div class="demo-form-group">
+                                                    <label>测试步骤</label>
+                                                    <textarea class="demo-textarea" readonly>1. 打开APP首页
+2. 点击登录按钮
+3. 输入用户名和密码
+4. 点击确认登录</textarea>
+                                                </div>
+                                                <div class="demo-form-group">
+                                                    <label>预期结果</label>
+                                                    <textarea class="demo-textarea" readonly>登录成功，跳转至用户主页</textarea>
+                                                </div>
+                                                <div class="demo-warning">
+                                                    <span>⚠️</span>
+                                                    <span>未关联脚本</span>
+                                                </div>
+                                                <button class="demo-btn demo-btn-primary">保存案例</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="demo-card">
+                                        <div class="demo-card-header">
+                                            <span class="demo-card-icon">🤖</span>
+                                            <h5>AI生成控制</h5>
+                                        </div>
+                                        <div class="demo-card-content">
+                                            <div class="ai-control-section">
+                                            <button class="demo-btn demo-btn-ai" id="demo-generate-btn">✨ AI生成脚本</button>
+                                            
+                                            <div class="status-display">
+                                                <h6>▶️ 执行与自愈状态</h6>
+                                                <div class="status-tags">
+                                                    <span class="status-tag status-tag-idle">待执行</span>
+                                                    <span class="status-tag status-tag-running">执行中</span>
+                                                    <span class="status-tag status-tag-success">执行成功</span>
+                                                    <span class="status-tag status-tag-fail">执行失败</span>
+                                                    <span class="status-tag status-tag-healing">自愈中</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="failure-actions" id="failure-actions" style="display: none;">
+                                                <div class="failure-header">
+                                                    <span class="failure-icon">⚠️</span>
+                                                    <h6>测试执行失败</h6>
+                                                </div>
+                                                <div class="failure-details">
+                                                    <p class="failure-error">元素定位失败 (NoSuchElementException)</p>
+                                                </div>
+                                                <div class="failure-buttons">
+                                                    <button class="demo-btn demo-btn-healing" id="start-healing-btn">🔧 启动AI自愈</button>
+                                                    <button class="demo-btn demo-btn-manual" id="manual-check-btn">🔍 手动排查问题</button>
+                                                </div>
+                                            </div>
+
+                                            <div class="execution-log-section">
+                                                <div class="log-section-header">
+                                                    <h6>执行日志</h6>
+                                                    <div class="log-controls">
+                                                        <button class="demo-btn demo-btn-small" id="clear-logs-btn">🗑️ 清空日志</button>
+                                                        <button class="demo-btn demo-btn-small" id="toggle-all-groups-btn">📂 全部展开/折叠</button>
+                                                    </div>
+                                                </div>
+                                                <div class="log-tabs" id="log-tabs">
+                                                    <button class="log-tab-btn active" data-log-group="all">全部</button>
+                                                </div>
+                                                <div class="execution-log" id="execution-log">
+                                                    <div class="log-item-empty">暂无执行日志</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="demo-card demo-card-full">
+                                        <div class="demo-card-header">
+                                            <span class="demo-card-icon">📋</span>
+                                            <h5>自动化脚本管理</h5>
+                                            <button class="demo-btn demo-btn-small">刷新</button>
+                                        </div>
+                                        <div class="demo-card-content">
+                                            <div class="script-list">
+                                                <div class="script-item">
+                                                    <div class="script-info">
+                                                        <div class="script-title">
+                                                            <span class="script-status-dot script-status-success"></span>
+                                                            登录功能测试
+                                                        </div>
+                                                        <div class="script-meta">
+                                                            <span>关联案例: 用户登录验证</span>
+                                                            <span>生成时间: 2026-03-05 10:30</span>
+                                                            <span>最近执行: 2026-03-05 14:20</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="script-actions">
+                                                        <button class="demo-btn demo-btn-action">▶ 执行</button>
+                                                        <button class="demo-btn demo-btn-action">✏️ 编辑</button>
+                                                        <button class="demo-btn demo-btn-action demo-btn-danger">🗑️ 删除</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="script-item">
+                                                    <div class="script-info">
+                                                        <div class="script-title">
+                                                            <span class="script-status-dot script-status-fail"></span>
+                                                            订单创建流程
+                                                        </div>
+                                                        <div class="script-meta">
+                                                            <span>关联案例: 创建新订单</span>
+                                                            <span>生成时间: 2026-03-04 16:45</span>
+                                                            <span>最近执行: 2026-03-05 11:30</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="script-actions">
+                                                        <button class="demo-btn demo-btn-action">▶ 执行</button>
+                                                        <button class="demo-btn demo-btn-action">✏️ 编辑</button>
+                                                        <button class="demo-btn demo-btn-action demo-btn-danger">🗑️ 删除</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="script-item">
+                                                    <div class="script-info">
+                                                        <div class="script-title">
+                                                            <span class="script-status-dot script-status-idle"></span>
+                                                            支付功能测试
+                                                        </div>
+                                                        <div class="script-meta">
+                                                            <span>关联案例: 在线支付流程</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="script-actions">
+                                                        <button class="demo-btn demo-btn-action">▶ 执行</button>
+                                                        <button class="demo-btn demo-btn-action">✏️ 编辑</button>
+                                                        <button class="demo-btn demo-btn-action demo-btn-danger">🗑️ 删除</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="home-footer">
+            <div class="footer-content">
+                <p>© 2024 普惠金融"普惠信贷"UI自动化测试平台 | 基于AI大模型的智能测试解决方案</p>
+                <div class="footer-links">
+                    <a href="app.html">进入工具</a>
+                    <span>|</span>
+                    <a href="#">使用文档</a>
+                    <span>|</span>
+                    <a href="#">API参考</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

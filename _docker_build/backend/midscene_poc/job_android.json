@@ -1,0 +1,8 @@
+{
+  "udid": "emulator-5556",
+  "launch": "com.android.settings",
+  "flow": [
+    { "assert": "当前在系统设置页面" },
+    { "ai": "点击进入第一个设置项" }
+  ]
+}

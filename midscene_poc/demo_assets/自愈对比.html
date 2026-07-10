@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>维护期自愈演示 · 改版前后对比</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "PingFang SC","Microsoft YaHei",sans-serif; background: #f4f5f7; color: #1f2329; padding: 32px; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    .sub { color: #646a73; margin-bottom: 24px; font-size: 15px; }
+    .script { background: #1e1e1e; color: #d4f0ff; border-radius: 10px; padding: 16px 20px; font-size: 14px; line-height: 1.9; margin-bottom: 8px; }
+    .script .k { color: #ffd479; }
+    .script-label { font-weight: 700; margin: 18px 0 8px; font-size: 15px; }
+    .cols { display: flex; gap: 24px; margin-top: 18px; }
+    .col { flex: 1; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .col h2 { font-size: 17px; margin-bottom: 4px; }
+    .col .tag { font-size: 12px; color: #fff; padding: 2px 10px; border-radius: 10px; display: inline-block; margin-bottom: 12px; }
+    .tag.old { background: #2b6cff; }
+    .tag.new { background: #0a5c44; }
+    .col .changes { font-size: 12px; color: #8a9099; margin-bottom: 12px; line-height: 1.7; }
+    .col img { width: 100%; border: 1px solid #eee; border-radius: 8px; margin-bottom: 10px; display: block; }
+    .pass { color: #00b42a; font-weight: 700; font-size: 15px; }
+    .verdict { margin-top: 26px; background: #eafaf3; border: 1px solid #b7e4cf; border-radius: 12px; padding: 20px 24px; }
+    .verdict b { color: #00956b; font-size: 18px; }
+    .verdict p { margin-top: 8px; color: #444; line-height: 1.8; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🔧 维护期自愈演示 · 改版前后对比</h1>
+    <div class="sub">同一套自然语言指令，页面布局/配色/代码全变，无需修改脚本，照样跑通——这是 Midscene 原生视觉能力。</div>
+
+    <div class="script-label">📝 测试指令（两个页面用的是<u>完全相同</u>的这一套，一字未改）</div>
+    <div class="script">
+      <span class="k">输入</span> 手机号 13800001111<br />
+      <span class="k">输入</span> 登录密码 Test@2026<br />
+      <span class="k">点击</span> 登录按钮<br />
+      <span class="k">断言</span> 登录成功，进入首页显示可借额度<br />
+      <span class="k">点击</span> 我要借款 → <span class="k">输入</span> 金额 30000 → <span class="k">选</span> 12 期 → <span class="k">提交</span><br />
+      <span class="k">断言</span> 审批通过，金额 30,000 元、期限 12 期
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h2>原版页面</h2>
+        <span class="tag old">改版前 · 蓝色主题</span>
+        <div class="changes">布局 A｜圆角描边输入框｜有 Logo｜一套 DOM/id</div>
+        <img src="原版-登录页.png" alt="原版登录页" />
+        <img src="原版-首页.png" alt="原版首页" />
+        <div class="pass">✓ 10 步全过</div>
+      </div>
+      <div class="col">
+        <h2>改版页面</h2>
+        <span class="tag new">改版后 · 墨绿主题</span>
+        <div class="changes">布局 B｜下划线输入框｜无 Logo｜<b>所有 DOM/id 全部改名</b></div>
+        <img src="改版-登录页.png" alt="改版登录页" />
+        <img src="改版-首页.png" alt="改版首页" />
+        <div class="pass">✓ 10 步全过（指令未改）</div>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <b>结论：页面改版了，测试用例一个字都不用改，照样跑通。</b>
+      <p>
+        传统 Appium 方案靠"死记元素位置(id/XPath)"，开发一改版就失效、脚本作废、必须重写——这是测试维护最大的成本。
+        Midscene 不记位置，每次像人一样"看屏幕"找元素，所以改版后同一套大白话指令依然有效；
+        万一某元素实在认不出，会自动用 AI 重新定位（自愈），不需人工修脚本。
+      </p>
+    </div>
+  </div>
+</body>
+</html>

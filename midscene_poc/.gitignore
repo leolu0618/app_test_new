@@ -1,0 +1,8 @@
+node_modules/
+.env
+midscene_run/
+playwright-report/
+test-results/
+*.log
+jobs/
+_*.mjs

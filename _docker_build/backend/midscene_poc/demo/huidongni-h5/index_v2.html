@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业快贷（改版·强差异）</title>
+  <!--
+    自愈演示「强差异改版页」：相比 index.html 做了大幅差异——
+      · 配色：蓝 → 深灰+橙   · 品牌文案：惠懂你·小微企业经营贷 → 建行普惠·企业快贷
+      · 布局：额度卡从顶部移到表单下方；申请页顶部加步骤条
+      · 文案：手机号→手机号码、登录→立即登录、企业名称→公司全称、借款金额→申请金额、借款用途→资金用途、提交申请→立即申请
+      · 元素形态：期限 方块chip → 单选列表(带圆点)
+      · DOM/id/class 全改
+    业务语义不变；用同一套自然语言指令仍跑通 = Midscene 原生视觉自愈。
+  -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "PingFang SC","Microsoft YaHei",sans-serif; background: #0f1115; color: #1a1a1a; }
+    .wrap { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #f4f5f7; }
+    .bar { background: #1f2937; color: #fff; padding: 22px 22px 18px; }
+    .bar .brand { font-size: 20px; font-weight: 700; }
+    .bar .who { color: #fdba74; font-size: 12px; margin-top: 6px; display: none; }
+    .scr { display: none; padding: 22px; }
+    .scr.on { display: block; }
+
+    /* 步骤条 */
+    .steps { display: flex; align-items: center; margin-bottom: 22px; }
+    .steps .s { flex: 1; text-align: center; font-size: 12px; color: #9aa1ad; }
+    .steps .s .n { display: inline-block; width: 24px; height: 24px; line-height: 24px; border-radius: 50%; background: #e2e5ea; color: #6b7280; margin-bottom: 4px; }
+    .steps .s.act .n { background: #f97316; color: #fff; }
+    .steps .s.act { color: #f97316; font-weight: 600; }
+    .steps .line { width: 24px; height: 2px; background: #e2e5ea; }
+
+    .ttl { font-size: 18px; font-weight: 700; margin-bottom: 20px; color: #1f2937; }
+    .fld { margin-bottom: 22px; }
+    .fld .lab { font-size: 13px; color: #6b7280; margin-bottom: 8px; }
+    .fld input { width: 100%; height: 50px; border: 1.5px solid #d1d5db; border-radius: 12px; padding: 0 14px; font-size: 16px; background: #fff; }
+    .fld input:focus { outline: none; border-color: #f97316; }
+
+    .go { width: 100%; height: 52px; border: none; border-radius: 12px; background: #f97316; color: #fff; font-size: 17px; font-weight: 700; margin-top: 6px; cursor: pointer; }
+    .go.gh { background: #fff; color: #1f2937; border: 1.5px solid #d1d5db; margin-top: 14px; }
+    .warn { font-size: 13px; color: #dc2626; min-height: 18px; margin-top: 6px; }
+
+    /* 期限：单选列表 */
+    .opts .opt { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 14px; border: 1.5px solid #d1d5db; border-radius: 12px; margin-bottom: 10px; font-size: 15px; cursor: pointer; }
+    .opts .opt .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #cbd5e1; flex-shrink: 0; }
+    .opts .opt.sel { border-color: #f97316; background: #fff7ed; }
+    .opts .opt.sel .dot { border-color: #f97316; background: #f97316; box-shadow: inset 0 0 0 3px #fff; }
+
+    /* 用途：标签 */
+    .tags { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tags .t { padding: 8px 16px; border: 1.5px solid #d1d5db; border-radius: 20px; font-size: 14px; cursor: pointer; }
+    .tags .t.sel { border-color: #f97316; background: #f97316; color: #fff; }
+
+    /* 额度条（移到表单下方，横向） */
+    .credit { display: flex; justify-content: space-between; align-items: center; background: #1f2937; color: #fff; border-radius: 12px; padding: 16px 18px; margin-top: 8px; margin-bottom: 18px; }
+    .credit .l small { color: #9aa1ad; font-size: 12px; display: block; }
+    .credit .l b { font-size: 24px; }
+    .credit .r { text-align: right; font-size: 13px; color: #fdba74; }
+    .credit .r b { font-size: 17px; }
+
+    .done { text-align: center; padding-top: 16px; }
+    .done .em { font-size: 56px; }
+    .done .st { font-size: 23px; font-weight: 800; margin: 8px 0; }
+    .pass { color: #16a34a; } .review { color: #ea580c; }
+    .sm { background: #fff; border-radius: 12px; padding: 18px; font-size: 15px; line-height: 2.1; margin: 18px 0; }
+    .sm i { float: right; font-style: normal; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand">建行普惠 · 企业快贷</div>
+      <div class="who" id="who">已登录企业主 <b id="who_no"></b></div>
+    </div>
+
+    <!-- 登录（按钮在字段下，字段为浮层风格；文案改写） -->
+    <section id="v_login" class="scr on">
+      <div class="ttl">企业主登录</div>
+      <div class="fld"><div class="lab">手机号码</div><input id="x_phone" type="tel" placeholder="请输入手机号码" /></div>
+      <div class="fld"><div class="lab">登录密码</div><input id="x_pwd" type="password" placeholder="请输入登录密码" /></div>
+      <div class="warn" id="x_w1"></div>
+      <button class="go" id="x_login">立即登录</button>
+    </section>
+
+    <!-- 申请（顶部步骤条 + 表单 + 额度条在下方 + 文案改写 + 期限单选列表） -->
+    <section id="v_apply" class="scr">
+      <div class="steps">
+        <div class="s"><span class="n">1</span><div>身份登录</div></div>
+        <div class="line"></div>
+        <div class="s act"><span class="n">2</span><div>填写申请</div></div>
+        <div class="line"></div>
+        <div class="s"><span class="n">3</span><div>审批结果</div></div>
+      </div>
+      <div class="ttl">填写借款申请</div>
+      <div class="fld"><div class="lab">公司全称</div><input id="x_company" type="text" placeholder="请输入公司全称" /></div>
+      <div class="fld"><div class="lab">申请金额（元）</div><input id="x_amount" type="number" placeholder="单笔最高 500000" /></div>
+      <div class="fld"><div class="lab">还款期限</div>
+        <div class="opts" id="x_term">
+          <div class="opt" data-v="12"><span class="dot"></span>12 期</div>
+          <div class="opt" data-v="24"><span class="dot"></span>24 期</div>
+          <div class="opt" data-v="36"><span class="dot"></span>36 期</div>
+        </div>
+      </div>
+      <div class="fld"><div class="lab">资金用途</div>
+        <div class="tags" id="x_use">
+          <div class="t" data-v="经营周转">经营周转</div>
+          <div class="t" data-v="原料采购">原料采购</div>
+          <div class="t" data-v="设备购置">设备购置</div>
+        </div>
+      </div>
+      <div class="credit">
+        <div class="l"><small>预估可借额度（元）</small><b>500,000</b></div>
+        <div class="r">年化利率<br /><b>3.45%</b> 起</div>
+      </div>
+      <div class="warn" id="x_w2"></div>
+      <button class="go" id="x_submit">立即申请</button>
+    </section>
+
+    <!-- 结果（保留 审批通过/金额/利率 语义） -->
+    <section id="v_result" class="scr">
+      <div class="done"><div class="em" id="x_em">✅</div><div class="st" id="x_st">审批通过</div></div>
+      <div class="sm">
+        借款金额 <i id="x_amt"></i><br />还款期限 <i id="x_term2"></i><br />
+        年化利率 <i id="x_rate"></i><br />审批结果 <i id="x_status"></i>
+      </div>
+      <button class="go gh" id="x_back">返回申请</button>
+    </section>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const show = id => { document.querySelectorAll('.scr').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); };
+    $('x_login').onclick = () => {
+      const ph = $('x_phone').value.trim(), pw = $('x_pwd').value.trim();
+      if (!/^\d{11}$/.test(ph)) { $('x_w1').textContent = '请输入正确的11位手机号'; return; }
+      if (!pw) { $('x_w1').textContent = '请输入密码'; return; }
+      $('x_w1').textContent = '';
+      $('who_no').textContent = ph.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2');
+      $('who').style.display = 'block'; show('v_apply');
+    };
+    $('x_back').onclick = () => show('v_apply');
+    $('x_term').querySelectorAll('.opt').forEach(o => o.onclick = () => {
+      $('x_term').querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); o.classList.add('sel'); $('x_term').dataset.sel = o.dataset.v;
+    });
+    $('x_use').querySelectorAll('.t').forEach(o => o.onclick = () => {
+      $('x_use').querySelectorAll('.t').forEach(x => x.classList.remove('sel')); o.classList.add('sel'); $('x_use').dataset.sel = o.dataset.v;
+    });
+    $('x_submit').onclick = () => {
+      const co = $('x_company').value.trim(), amt = Number($('x_amount').value);
+      const term = $('x_term').dataset.sel || '', use = $('x_use').dataset.sel || '';
+      if (!co) { $('x_w2').textContent = '请输入公司全称'; return; }
+      if (!amt || amt <= 0) { $('x_w2').textContent = '请输入申请金额'; return; }
+      if (amt > 500000) { $('x_w2').textContent = '超出预估可借额度 500000'; return; }
+      if (!term) { $('x_w2').textContent = '请选择还款期限'; return; }
+      if (!use) { $('x_w2').textContent = '请选择资金用途'; return; }
+      $('x_w2').textContent = '';
+      const pass = amt <= 300000;
+      $('x_em').textContent = pass ? '✅' : '⏳';
+      $('x_st').textContent = pass ? '审批通过' : '待人工审核';
+      $('x_st').className = 'st ' + (pass ? 'pass' : 'review');
+      $('x_amt').textContent = amt.toLocaleString() + ' 元';
+      $('x_term2').textContent = term + ' 期';
+      $('x_rate').textContent = '3.45%';
+      $('x_status').textContent = pass ? '通过' : '待人工审核';
+      show('v_result');
+    };
+  </script>
+</body>
+</html>

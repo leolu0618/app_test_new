@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APP UI自动化测试工具 - 智能版</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1200px; margin: 0 auto;">
+                <div>
+                    <h1>🏦 普惠金融"普惠信贷" - UI自动化测试工具</h1>
+                    <div class="header-subtitle">AI驱动的智能测试系统 | 🧠 关键字驱动架构 | 🔧 智能自愈</div>
+                </div>
+                <a href="index.html" class="home-link" style="color: white; text-decoration: none; background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 8px; font-weight: 500;">← 首页</a>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="ai-generate">🤖 AI生成测试</button>
+            <button class="tab-btn" data-tab="test-cases">📋 测试用例管理</button>
+            <button class="tab-btn" data-tab="test-execute">▶️ 测试执行</button>
+            <button class="tab-btn" data-tab="test-report">📊 测试报告</button>
+        </nav>
+
+        <main class="main-content">
+            <section id="ai-generate" class="tab-content active">
+                <div class="panel">
+                    <h2>自然语言输入</h2>
+                    <textarea id="natural-language-input" placeholder="请输入您的测试指令，例如：&#10;1. 打开APP，点击登录按钮&#10;2. 输入用户名和密码&#10;3. 点击登录&#10;4. 验证登录成功"></textarea>
+                    <button id="generate-btn" class="primary-btn">🤖 生成测试脚本</button>
+                </div>
+
+                <div class="panel exploration-panel" id="exploration-panel" style="display: none;">
+                    <h2>🔍 元素定位探索过程</h2>
+                    <div id="exploration-log" class="exploration-log"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>生成的Playwright测试脚本</h2>
+                        <div class="ai-badge">🤖 AI生成</div>
+                    </div>
+                    <pre id="generated-script" class="code-block"></pre>
+                </div>
+
+                <div class="panel" id="keyword-driven-panel" style="display: none;">
+                    <div class="panel-header">
+                        <h2>🧾 关键字驱动脚本</h2>
+                        <div class="ai-badge">🧠 智能架构</div>
+                    </div>
+                    <div id="keyword-driven-script" class="keyword-table-container"></div>
+                    <div class="action-buttons">
+                        <button id="save-case-btn" class="secondary-btn" style="display: none;">💾 保存为测试用例</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="test-cases" class="tab-content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>测试用例列表</h2>
+                        <button id="add-case-btn" class="secondary-btn small">➕ 新建用例</button>
+                    </div>
+                    <div id="cases-list" class="cases-list"></div>
+                </div>
+
+                <div class="panel" id="case-detail-panel" style="display: none;">
+                    <h2>用例详情</h2>
+                    <div id="case-detail"></div>
+                </div>
+            </section>
+
+            <section id="test-execute" class="tab-content">
+                <div class="panel">
+                    <h2>选择测试用例</h2>
+                    <div id="execute-cases-list" class="execute-cases-list"></div>
+                    <button id="run-selected-btn" class="primary-btn" style="margin-top: 20px;">▶️ 执行选中的测试</button>
+                </div>
+
+                <div class="panel" id="execution-panel" style="display: none;">
+                    <h2>执行状态</h2>
+                    <div id="execution-log"></div>
+                </div>
+            </section>
+
+            <section id="test-report" class="tab-content">
+                <div class="panel">
+                    <h2>测试报告</h2>
+                    <div id="report-summary"></div>
+                </div>
+
+                <div class="panel" id="report-detail-panel">
+                    <h2>详细报告</h2>
+                    <div id="report-detail"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

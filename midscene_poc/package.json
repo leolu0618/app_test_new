@@ -1,0 +1,23 @@
+{
+  "name": "midscene-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Midscene + Playwright PoC：验证 H5 页面 AI 视觉自动化（外网 Qwen-VL）",
+  "type": "module",
+  "scripts": {
+    "postinstall": "playwright install chromium",
+    "smoke": "playwright test e2e/smoke.spec.ts",
+    "demo": "playwright test e2e/demo-loan.spec.ts",
+    "loan": "playwright test e2e/loan-h5.spec.ts",
+    "test": "playwright test",
+    "report": "playwright show-report",
+    "yaml": "midscene ./yaml/login.yaml"
+  },
+  "devDependencies": {
+    "@midscene/web": "latest",
+    "@midscene/cli": "latest",
+    "@playwright/test": "latest",
+    "playwright": "latest",
+    "dotenv": "latest"
+  }
+}

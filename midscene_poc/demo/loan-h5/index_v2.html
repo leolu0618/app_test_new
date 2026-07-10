@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>普惠信贷 - 个人贷款（改版）</title>
+  <!--
+    自愈演示用「改版页」：相比原版 index.html，本页面
+      - 配色：蓝 → 墨绿
+      - 布局：表单顺序/间距/卡片样式全变，登录按钮移到顶部说明下方
+      - DOM：所有 id / class 名称全部改掉（传统 XPath / id 脚本必断）
+      - 文案语义保持不变（手机号/密码/登录/借款金额/期限/用途/提交）
+    用同一套自然语言指令仍能跑通 = Midscene 原生视觉自愈能力。
+  -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "PingFang SC","Microsoft YaHei",sans-serif; background: #0f2e25; color: #1b1b1b; }
+    .wrap { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #f0f5f2; }
+    .bar { background: #0a5c44; color: #d7f5e8; padding: 22px 24px; font-size: 20px; letter-spacing: 2px; }
+    .screen { display: none; padding: 28px 22px; }
+    .screen.on { display: block; }
+    .ttl { font-size: 17px; color: #0a5c44; margin-bottom: 22px; font-weight: 700; }
+    .row { margin-bottom: 22px; }
+    .row > span { display: block; font-size: 13px; color: #5b6b64; margin-bottom: 7px; letter-spacing: 1px; }
+    .row input { width: 100%; height: 52px; border: none; border-bottom: 2px solid #0a5c44; padding: 0 6px; font-size: 16px; background: transparent; }
+    .row input:focus { outline: none; border-color: #14a06f; }
+    .go { width: 100%; height: 52px; border: none; border-radius: 6px; background: #14a06f; color: #fff; font-size: 17px; letter-spacing: 4px; margin-top: 6px; }
+    .go.ghost { background: transparent; color: #0a5c44; border: 1px solid #0a5c44; margin-top: 14px; }
+    .warn { font-size: 13px; color: #d4380d; min-height: 18px; margin-top: 6px; }
+    .quota { border: 2px dashed #14a06f; border-radius: 14px; padding: 24px; text-align: center; margin-bottom: 22px; }
+    .quota b { display: block; font-size: 36px; color: #0a5c44; margin: 8px 0; }
+    .quota small { color: #5b6b64; }
+    .pick { display: flex; gap: 14px; }
+    .pick > div { flex: 1; text-align: center; height: 50px; line-height: 50px; border: 1px solid #b7cabf; border-radius: 25px; font-size: 15px; }
+    .pick > div.hit { background: #0a5c44; color: #fff; border-color: #0a5c44; }
+    .done { text-align: center; padding-top: 18px; }
+    .done .em { font-size: 60px; }
+    .done .st { font-size: 23px; font-weight: 800; margin: 10px 0; }
+    .done .pass { color: #0a5c44; }
+    .done .review { color: #d46b08; }
+    .summary { background: #fff; border-radius: 10px; padding: 18px; margin: 20px 0; font-size: 15px; line-height: 2.1; }
+    .summary i { float: right; font-style: normal; font-weight: 700; }
+    .who { padding: 10px 24px; background: #0a5c44; color: #9fe0c6; font-size: 12px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">普惠信贷</div>
+    <div class="who" id="who">已登录：<b id="whoNo"></b></div>
+
+    <!-- 登录 -->
+    <section id="s1" class="screen on">
+      <div class="ttl">欢迎登录 · 个人贷款服务</div>
+      <div class="row"><span>手机号</span><input id="f_phone" type="tel" placeholder="11 位手机号" /></div>
+      <div class="row"><span>登录密码</span><input id="f_pwd" type="password" placeholder="请输入密码" /></div>
+      <div class="warn" id="w1"></div>
+      <button class="go" id="b_login">登录</button>
+    </section>
+
+    <!-- 首页 -->
+    <section id="s2" class="screen">
+      <div class="quota"><small>我的可借额度（元）</small><b>200,000</b><small>年化 7.2% 起 · 最长 12 期</small></div>
+      <button class="go" id="b_toloan">我要借款</button>
+      <button class="go ghost" id="b_logout">退出登录</button>
+    </section>
+
+    <!-- 借款 -->
+    <section id="s3" class="screen">
+      <div class="ttl">填写借款信息</div>
+      <div class="row"><span>借款金额（元）</span><input id="f_amt" type="number" placeholder="最高 200000" /></div>
+      <div class="row"><span>借款期限</span>
+        <div class="pick" id="g_term"><div data-v="3">3 期</div><div data-v="6">6 期</div><div data-v="12">12 期</div></div>
+      </div>
+      <div class="row"><span>借款用途</span>
+        <div class="pick" id="g_use"><div data-v="日常消费">日常消费</div><div data-v="教育">教育</div><div data-v="装修">装修</div></div>
+      </div>
+      <div class="warn" id="w3"></div>
+      <button class="go" id="b_submit">提交申请</button>
+    </section>
+
+    <!-- 结果 -->
+    <section id="s4" class="screen">
+      <div class="done">
+        <div class="em" id="r_em">✅</div>
+        <div class="st" id="r_st">审批通过</div>
+      </div>
+      <div class="summary">借款金额 <i id="r_amt"></i><br>借款期限 <i id="r_term"></i><br>审批结果 <i id="r_status"></i></div>
+      <button class="go ghost" id="b_back">返回首页</button>
+    </section>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const show = id => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); };
+
+    $('b_login').onclick = () => {
+      const ph = $('f_phone').value.trim(), pw = $('f_pwd').value.trim();
+      if (!/^\d{11}$/.test(ph)) { $('w1').textContent = '请输入正确的11位手机号'; return; }
+      if (!pw) { $('w1').textContent = '请输入密码'; return; }
+      $('w1').textContent = '';
+      $('whoNo').textContent = ph.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2');
+      $('who').style.display = 'block';
+      show('s2');
+    };
+    $('b_toloan').onclick = () => show('s3');
+    $('b_logout').onclick = () => { $('who').style.display = 'none'; show('s1'); };
+    $('b_back').onclick = () => show('s2');
+
+    const bind = gid => $(gid).querySelectorAll('div').forEach(d => d.onclick = () => {
+      $(gid).querySelectorAll('div').forEach(x => x.classList.remove('hit'));
+      d.classList.add('hit'); $(gid).dataset.sel = d.dataset.v;
+    });
+    bind('g_term'); bind('g_use');
+
+    $('b_submit').onclick = () => {
+      const amt = Number($('f_amt').value), term = $('g_term').dataset.sel || '', use = $('g_use').dataset.sel || '';
+      if (!amt || amt <= 0) { $('w3').textContent = '请输入借款金额'; return; }
+      if (amt > 200000) { $('w3').textContent = '超出最高可借额度 200000'; return; }
+      if (!term) { $('w3').textContent = '请选择借款期限'; return; }
+      if (!use) { $('w3').textContent = '请选择借款用途'; return; }
+      $('w3').textContent = '';
+      const pass = amt <= 50000;
+      $('r_em').textContent = pass ? '✅' : '⏳';
+      $('r_st').textContent = pass ? '审批通过' : '待人工审核';
+      $('r_st').className = 'st ' + (pass ? 'pass' : 'review');
+      $('r_amt').textContent = amt.toLocaleString() + ' 元';
+      $('r_term').textContent = term + ' 期';
+      $('r_status').textContent = pass ? '通过' : '待人工审核';
+      show('s4');
+    };
+  </script>
+</body>
+</html>

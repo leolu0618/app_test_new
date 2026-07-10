@@ -1,0 +1,9 @@
+{
+  "udid": "127.0.0.1:5557",
+  "launch": "com.android.settings",
+  "cacheId": "settings-poc",
+  "flow": [
+    { "tap": "设置列表里靠上的一个选项" },
+    { "assert": "已进入一个设置子页面" }
+  ]
+}

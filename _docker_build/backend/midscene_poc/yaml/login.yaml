@@ -1,0 +1,38 @@
+# ============================================================
+# YAML 脚本方式（零代码）—— Midscene 另一种用法，最贴合
+# 现有平台「自然语言 → 脚本」的产品定位，未来可由前端生成这种 YAML。
+#
+# 运行： npm run yaml      （等价 npx midscene ./yaml/login.yaml）
+# 模型配置同样读取 .env / 环境变量。
+# ============================================================
+
+web:
+  # 先用占位地址；把它改成你们贷款 H5 登录页即可
+  url: "https://m.baidu.com"
+  # 模拟手机端视口
+  viewportWidth: 412
+  viewportHeight: 915
+  userAgent: "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/120 Mobile"
+
+tasks:
+  - name: 登录冒烟流程
+    flow:
+      - ai: "如果有弹窗或广告就关掉"
+      - aiInput: "Midscene"
+        locate: "顶部搜索输入框"
+      - aiTap: "搜索按钮"
+      - aiWaitFor: "搜索结果列表已经出现"
+      - aiAssert: "页面出现了相关搜索结果"
+
+  # —— 贷款 H5 真实流程模板（配好 url 与账号后启用）——
+  # - name: 账号密码登录
+  #   flow:
+  #     - aiTap: "登录入口"
+  #     - ai: "如果是验证码登录，切到密码登录"
+  #     - aiInput: "18888888888"
+  #       locate: "手机号输入框"
+  #     - aiInput: "Test@2026"
+  #       locate: "密码输入框"
+  #     - aiAssert: "密码框是加密遮罩显示"
+  #     - aiTap: "确认登录"
+  #     - aiAssert: "登录成功，进入首页或个人中心"

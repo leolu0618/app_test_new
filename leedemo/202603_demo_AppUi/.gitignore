@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+*.log
+.env
+coverage/
+dist/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+debug.log
+server.js
+start-server.bat
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
